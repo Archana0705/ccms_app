@@ -1,0 +1,22 @@
+# secrets - never commit
+.env
+**/.env
+!**/.env.example
+
+# dependencies / builds
+node_modules/
+**/node_modules/
+.venv/
+**/.venv/
+__pycache__/
+**/__pycache__/
+.pytest_cache/
+frontend/dist/
+
+# generated
+backend/database/import_report.json
+ai-service/models/_eval_model.joblib
+
+# assessment brief and original archive (the extracted pack is committed)
+*.docx
+ccms-case-study.zip

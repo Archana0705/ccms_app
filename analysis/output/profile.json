@@ -1,0 +1,464 @@
+{
+  "hc_middleware_cases.csv": {
+    "rows": 6198,
+    "columns": {
+      "cnr": {
+        "type": "text",
+        "nulls": 0,
+        "distinct": 4997,
+        "unique": false,
+        "example": "HCMA015946602026"
+      },
+      "sr_no": {
+        "type": "text",
+        "nulls": 0,
+        "distinct": 6198,
+        "unique": true,
+        "example": "SR/38265/2026"
+      },
+      "case_no": {
+        "type": "text",
+        "nulls": 0,
+        "distinct": 6198,
+        "unique": true,
+        "example": "WP/21522/2026"
+      },
+      "case_type": {
+        "type": "text",
+        "nulls": 0,
+        "distinct": 5,
+        "unique": false,
+        "example": "WP"
+      },
+      "court": {
+        "type": "text",
+        "nulls": 0,
+        "distinct": 2,
+        "unique": false,
+        "example": "Madras"
+      },
+      "petitioner_name": {
+        "type": "text",
+        "nulls": 0,
+        "distinct": 434,
+        "unique": false,
+        "example": "V. Saraswathi"
+      },
+      "respondents": {
+        "type": "text",
+        "nulls": 0,
+        "distinct": 4074,
+        "unique": false,
+        "example": "R-1 The Principal Secretary to Government, Natural Resources Department, Secreta"
+      },
+      "efiled_at": {
+        "type": "datetime YYYY-MM-DD HH:MM:SS",
+        "nulls": 0,
+        "distinct": 6068,
+        "unique": false,
+        "example": "2026-01-02 13:50:00"
+      },
+      "registered_sr_at": {
+        "type": "datetime YYYY-MM-DD HH:MM:SS",
+        "nulls": 0,
+        "distinct": 6189,
+        "unique": false,
+        "example": "2026-01-05 16:28:17"
+      },
+      "cnr_issued_at": {
+        "type": "datetime YYYY-MM-DD HH:MM:SS",
+        "nulls": 0,
+        "distinct": 6190,
+        "unique": false,
+        "example": "2026-01-06 10:52:35"
+      },
+      "marked_government_case_at": {
+        "type": "datetime YYYY-MM-DD HH:MM:SS",
+        "nulls": 0,
+        "distinct": 6194,
+        "unique": false,
+        "example": "2026-01-07 12:58:37"
+      },
+      "first_hearing_date": {
+        "type": "date dd/mm/yyyy",
+        "nulls": 0,
+        "distinct": 236,
+        "unique": false,
+        "example": "22/01/2026"
+      },
+      "created_at": {
+        "type": "datetime YYYY-MM-DD HH:MM:SS",
+        "nulls": 0,
+        "distinct": 6196,
+        "unique": false,
+        "example": "2026-01-07 13:11:31"
+      },
+      "updated_at": {
+        "type": "datetime YYYY-MM-DD HH:MM:SS",
+        "nulls": 0,
+        "distinct": 6196,
+        "unique": false,
+        "example": "2026-01-07 13:11:31"
+      }
+    }
+  },
+  "ccms_cases.csv": {
+    "rows": 6528,
+    "columns": {
+      "case_id": {
+        "type": "integer",
+        "nulls": 0,
+        "distinct": 6528,
+        "unique": true,
+        "example": "100001"
+      },
+      "cnr": {
+        "type": "text",
+        "nulls": 0,
+        "distinct": 4982,
+        "unique": false,
+        "example": "HCMA015946602026"
+      },
+      "case_no": {
+        "type": "text",
+        "nulls": 0,
+        "distinct": 6379,
+        "unique": false,
+        "example": "WP/21522/2026"
+      },
+      "case_type": {
+        "type": "text",
+        "nulls": 0,
+        "distinct": 5,
+        "unique": false,
+        "example": "WP"
+      },
+      "court": {
+        "type": "text",
+        "nulls": 0,
+        "distinct": 2,
+        "unique": false,
+        "example": "Madras"
+      },
+      "petitioner_name": {
+        "type": "text",
+        "nulls": 0,
+        "distinct": 329,
+        "unique": false,
+        "example": "V. Saraswathi"
+      },
+      "respondents": {
+        "type": "text",
+        "nulls": 0,
+        "distinct": 4064,
+        "unique": false,
+        "example": "R-1 The Principal Secretary to Government, Natural Resources Department, Secreta"
+      },
+      "received_at": {
+        "type": "datetime YYYY-MM-DD HH:MM:SS",
+        "nulls": 0,
+        "distinct": 5824,
+        "unique": false,
+        "example": "2026-01-07 14:00:14"
+      },
+      "received_via": {
+        "type": "text",
+        "nulls": 0,
+        "distinct": 2,
+        "unique": false,
+        "example": "AUTO_FETCH"
+      },
+      "routed_department": {
+        "type": "text",
+        "nulls": 65,
+        "distinct": 38,
+        "unique": false,
+        "example": "Natural Resources"
+      },
+      "routed_by": {
+        "type": "text",
+        "nulls": 65,
+        "distinct": 2,
+        "unique": false,
+        "example": "AUTO"
+      },
+      "routed_at": {
+        "type": "datetime YYYY-MM-DD HH:MM:SS",
+        "nulls": 65,
+        "distinct": 4876,
+        "unique": false,
+        "example": "2026-01-07 14:00:14"
+      },
+      "admin_actioned_at": {
+        "type": "datetime YYYY-MM-DD HH:MM:SS",
+        "nulls": 138,
+        "distinct": 2280,
+        "unique": false,
+        "example": "2026-01-07 17:09:01"
+      },
+      "aso_user_id": {
+        "type": "text",
+        "nulls": 138,
+        "distinct": 174,
+        "unique": false,
+        "example": "U1128"
+      },
+      "aso_assigned_at": {
+        "type": "datetime YYYY-MM-DD HH:MM:SS",
+        "nulls": 138,
+        "distinct": 2280,
+        "unique": false,
+        "example": "2026-01-07 17:09:01"
+      },
+      "aso_first_viewed_at": {
+        "type": "datetime YYYY-MM-DD HH:MM:SS",
+        "nulls": 290,
+        "distinct": 3220,
+        "unique": false,
+        "example": "2026-01-20 17:09:30"
+      },
+      "rejected_by_section_at": {
+        "type": "datetime YYYY-MM-DD HH:MM:SS",
+        "nulls": 6157,
+        "distinct": 346,
+        "unique": false,
+        "example": "2026-01-21 10:51:05"
+      },
+      "reassigned_at": {
+        "type": "datetime YYYY-MM-DD HH:MM:SS",
+        "nulls": 6178,
+        "distinct": 310,
+        "unique": false,
+        "example": "2026-01-29 11:20:00"
+      },
+      "sent_for_vetting_at": {
+        "type": "datetime YYYY-MM-DD HH:MM:SS",
+        "nulls": 1720,
+        "distinct": 4801,
+        "unique": false,
+        "example": "2026-02-09 17:15:39"
+      },
+      "lo_returned_at": {
+        "type": "datetime YYYY-MM-DD HH:MM:SS",
+        "nulls": 5338,
+        "distinct": 1190,
+        "unique": false,
+        "example": "2026-02-10 10:05:49"
+      },
+      "vetted_at": {
+        "type": "datetime YYYY-MM-DD HH:MM:SS",
+        "nulls": 1797,
+        "distinct": 4730,
+        "unique": false,
+        "example": "2026-02-11 10:29:22"
+      },
+      "secretary_approved_at": {
+        "type": "datetime YYYY-MM-DD HH:MM:SS",
+        "nulls": 2016,
+        "distinct": 4508,
+        "unique": false,
+        "example": "2026-02-17 13:18:08"
+      },
+      "ca_filed_at": {
+        "type": "datetime YYYY-MM-DD HH:MM:SS",
+        "nulls": 2051,
+        "distinct": 4475,
+        "unique": false,
+        "example": "2026-02-18 17:10:39"
+      },
+      "first_hearing_date": {
+        "type": "date YYYY-MM-DD",
+        "nulls": 0,
+        "distinct": 230,
+        "unique": false,
+        "example": "2026-01-22"
+      },
+      "ca_due_date": {
+        "type": "date YYYY-MM-DD",
+        "nulls": 1227,
+        "distinct": 242,
+        "unique": false,
+        "example": "2026-02-19"
+      }
+    }
+  },
+  "ccms_users.csv": {
+    "rows": 213,
+    "columns": {
+      "user_id": {
+        "type": "text",
+        "nulls": 0,
+        "distinct": 213,
+        "unique": true,
+        "example": "U1000"
+      },
+      "role": {
+        "type": "text",
+        "nulls": 0,
+        "distinct": 3,
+        "unique": false,
+        "example": "DEPT_ADMIN"
+      },
+      "department": {
+        "type": "text",
+        "nulls": 0,
+        "distinct": 39,
+        "unique": false,
+        "example": "Adi Dravidar and Tribal Welfare"
+      },
+      "designation": {
+        "type": "text",
+        "nulls": 0,
+        "distinct": 77,
+        "unique": false,
+        "example": "Nodal Officer, Adi Dravidar and Tribal Welfare"
+      },
+      "mobile_whatsapp": {
+        "type": "integer",
+        "nulls": 0,
+        "distinct": 213,
+        "unique": true,
+        "example": "9770914534"
+      }
+    }
+  },
+  "ccms_logins.csv": {
+    "rows": 19532,
+    "columns": {
+      "user_id": {
+        "type": "text",
+        "nulls": 0,
+        "distinct": 213,
+        "unique": false,
+        "example": "U1096"
+      },
+      "login_at": {
+        "type": "datetime YYYY-MM-DD HH:MM:SS",
+        "nulls": 0,
+        "distinct": 19482,
+        "unique": false,
+        "example": "2026-01-01 10:01:28"
+      }
+    }
+  },
+  "efilings_labelled.csv": {
+    "rows": 2000,
+    "columns": {
+      "filing_id": {
+        "type": "text",
+        "nulls": 0,
+        "distinct": 2000,
+        "unique": true,
+        "example": "EF301045"
+      },
+      "court": {
+        "type": "text",
+        "nulls": 0,
+        "distinct": 2,
+        "unique": false,
+        "example": "Madurai Bench"
+      },
+      "case_type": {
+        "type": "text",
+        "nulls": 0,
+        "distinct": 4,
+        "unique": false,
+        "example": "WP"
+      },
+      "petitioner": {
+        "type": "text",
+        "nulls": 0,
+        "distinct": 7,
+        "unique": false,
+        "example": "சு. லட்சுமி"
+      },
+      "respondents": {
+        "type": "text",
+        "nulls": 0,
+        "distinct": 1172,
+        "unique": false,
+        "example": "R-1 The Additional Chief Secretary to Government, Animal Husbandry Department, S"
+      },
+      "prayer": {
+        "type": "text",
+        "nulls": 0,
+        "distinct": 229,
+        "unique": false,
+        "example": "Writ petition to direct the respondents to consider the petitioner's application"
+      },
+      "is_state_respondent": {
+        "type": "Y/N flag",
+        "nulls": 0,
+        "distinct": 2,
+        "unique": false,
+        "example": "Y"
+      },
+      "answering_department": {
+        "type": "text",
+        "nulls": 866,
+        "distinct": 38,
+        "unique": false,
+        "example": "Animal Husbandry, Dairying and Fisheries"
+      }
+    }
+  },
+  "efilings_unlabelled.csv": {
+    "rows": 500,
+    "columns": {
+      "filing_id": {
+        "type": "text",
+        "nulls": 0,
+        "distinct": 500,
+        "unique": true,
+        "example": "EF302261"
+      },
+      "court": {
+        "type": "text",
+        "nulls": 0,
+        "distinct": 2,
+        "unique": false,
+        "example": "Madurai Bench"
+      },
+      "case_type": {
+        "type": "text",
+        "nulls": 0,
+        "distinct": 4,
+        "unique": false,
+        "example": "WP"
+      },
+      "petitioner": {
+        "type": "text",
+        "nulls": 0,
+        "distinct": 7,
+        "unique": false,
+        "example": "K. Murugan"
+      },
+      "respondents": {
+        "type": "text",
+        "nulls": 0,
+        "distinct": 359,
+        "unique": false,
+        "example": "R-1 The Kendriya Vidyalaya Sangathan, rep. by its Deputy Commissioner, Chennai"
+      },
+      "prayer": {
+        "type": "text",
+        "nulls": 0,
+        "distinct": 141,
+        "unique": false,
+        "example": "Writ petition to admit the petitioner's daughter in Class I under the service ca"
+      }
+    }
+  },
+  "departments.csv": {
+    "rows": 38,
+    "columns": {
+      "department": {
+        "type": "text",
+        "nulls": 0,
+        "distinct": 38,
+        "unique": true,
+        "example": "Adi Dravidar and Tribal Welfare"
+      }
+    }
+  }
+}

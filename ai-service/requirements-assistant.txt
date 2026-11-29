@@ -1,0 +1,5 @@
+# Case Assistant: embeddings + vector store. The LLM is reached over HTTP (Groq or Ollama) - no extra package.
+sentence-transformers
+faiss-cpu
+# torch: CPU build -> pip install ... --extra-index-url https://download.pytorch.org/whl/cpu
+torch

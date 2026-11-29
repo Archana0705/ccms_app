@@ -1,0 +1,28 @@
+{
+  "name": "ccms-backend",
+  "version": "1.0.0",
+  "description": "Court Case Monitoring System - backend API (Node.js + Express + PostgreSQL)",
+  "main": "server.js",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "db:create": "node database/create-db.js",
+    "db:migrate": "node database/migrate.js",
+    "db:seed": "node database/seed.js",
+    "db:import": "node database/import-historical.js",
+    "db:setup": "npm run db:create && npm run db:migrate && npm run db:seed && npm run db:import",
+    "ingest": "node jobs/run-once.js",
+    "test": "node --test --test-concurrency=1 \"tests/**/*.test.js\"",
+    "start:prod": "node database/migrate.js && node database/seed.js && node database/import-historical.js && (node jobs/run-once.js || true) && node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "node-cron": "^4.6.0",
+    "pg": "^8.23.1"
+  }
+}

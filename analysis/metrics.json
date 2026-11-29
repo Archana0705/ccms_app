@@ -1,0 +1,1310 @@
+{
+  "_meta": {
+    "snapshot_ist": "2026-11-24 09:00:00",
+    "generated_by": "analysis/analyze_data.py",
+    "conventions": [
+      "CSV timestamps are IST; ccms_fetch.log timestamps are UTC and converted (+05:30).",
+      "Delays computed only when both timestamps exist; missing are counted in 'missing_*' fields.",
+      "HC record identity = sr_no (unique, never changes). CNR is shared by a WP and its WMPs; case_no changes from SR/.. to a regular number."
+    ]
+  },
+  "identity": {
+    "hc_rows": 6198,
+    "hc_unique_sr_no": 6198,
+    "hc_unique_case_no": 6198,
+    "hc_unique_cnr": 4997,
+    "hc_cnr_shared_by_multiple_records": 993,
+    "hc_cnr_sharing_case_type_patterns": {
+      "WMP+WP": 807,
+      "WMP+WMP+WP": 165,
+      "WMP+WMP+WMP+WP": 20,
+      "WMP+WMP+WMP+WMP+WP": 1
+    },
+    "hc_records_case_no_changed_after_creation(updated_at>created_at)": 225,
+    "hc_records_still_SR_numbered": [
+      "SR/23194/2026"
+    ],
+    "ccms_rows": 6528,
+    "ccms_unique_case_id": 6528,
+    "ccms_unique_cnr": 4982,
+    "ccms_unique_case_no": 6379,
+    "ccms_match_method": {
+      "case_no = hc.case_no": 6319,
+      "case_no = hc.sr_no (stale SR number)": 209
+    },
+    "formula": "CCMS row -> HC record: case_no == hc.case_no, else case_no == hc.sr_no; CNR checked for agreement."
+  },
+  "fetch_log": {
+    "runs": 3929,
+    "runs_ok": 3778,
+    "runs_failed": 151,
+    "runs_without_outcome": 0,
+    "failure_types": {
+      "timed out": 33,
+      "HTTP Error 503: Service Unavailable": 68,
+      "HTTP Error 502: Bad Gateway": 50
+    },
+    "first_window_since": "2025-12-31 22:00",
+    "last_window_until": "2026-11-24 08:00",
+    "window_gaps_or_overlaps": 0,
+    "cursor_saved_before_fetch_in_every_run": true,
+    "fetched_equals_inserted_in_every_ok_run": true,
+    "sum_fetched_ok_runs": 5644,
+    "sum_unrouted_ok_runs": 1097,
+    "log_clock_vs_window_until_minutes(should be 0 once UTC->IST)": {
+      "0": 3929
+    },
+    "manual_syncs": [
+      {
+        "start_ist": "2026-02-03 11:20:00",
+        "checked": 269,
+        "inserted": 28
+      },
+      {
+        "start_ist": "2026-03-09 12:05:00",
+        "checked": 983,
+        "inserted": 82
+      },
+      {
+        "start_ist": "2026-04-20 11:40:00",
+        "checked": 1803,
+        "inserted": 152
+      },
+      {
+        "start_ist": "2026-06-01 15:10:00",
+        "checked": 2642,
+        "inserted": 70
+      },
+      {
+        "start_ist": "2026-07-13 11:55:00",
+        "checked": 3507,
+        "inserted": 139
+      },
+      {
+        "start_ist": "2026-08-24 12:30:00",
+        "checked": 4378,
+        "inserted": 112
+      },
+      {
+        "start_ist": "2026-09-29 11:15:00",
+        "checked": 5160,
+        "inserted": 107
+      },
+      {
+        "start_ist": "2026-10-27 16:05:00",
+        "checked": 5675,
+        "inserted": 66
+      },
+      {
+        "start_ist": "2026-11-20 11:20:00",
+        "checked": 6152,
+        "inserted": 128
+      }
+    ],
+    "manual_sync_inserted_total": 884,
+    "retries_after_failure": 0,
+    "formula": "Parsed every 'fetch start' / 'fetched=' / 'ERROR' / 'manual full sync' line; run time = log time (UTC) + 05:30.",
+    "replay_check": {
+      "ok_runs_where_log_fetched == replayed_count": 3701,
+      "ok_runs_with_extra_records(resends)": 77,
+      "ok_runs_with_fewer_records": 0,
+      "extra_records_total": 82,
+      "formula": "replayed_count(run) = #HC records with since < marked_government_case_at <= until AND created_at <= run time (IST)"
+    }
+  },
+  "ingestion": {
+    "total_unique_hc_cases(sr_no)": 6198,
+    "hc_cases_present_in_ccms": 6179,
+    "missing_from_ccms": 19,
+    "missing_by_reason": {
+      "run FAILED; cursor already advanced -> window never retried": 17,
+      "record created in middleware after its window closed (mark time back-dated) -> invisible to watermark": 2
+    },
+    "missing_with_hearing_already_passed": 1,
+    "missing_created_after_last_manual_sync(2026-11-20)": 19,
+    "fate_vs_outcome": {
+      "returned by its run | AUTO_FETCH": 5562,
+      "run FAILED; cursor already advanced -> window never retried | MANUAL_SYNC only": 465,
+      "record created in middleware after its window closed (mark time back-dated) -> invisible to watermark | MANUAL_SYNC only": 152,
+      "run FAILED; cursor already advanced -> window never retried | MISSING from CCMS": 17,
+      "record created in middleware after its window closed (mark time back-dated) -> invisible to watermark | MISSING from CCMS": 2
+    },
+    "records_auto_fetch_could_never_see(created_after_window_close)": 154,
+    "records_in_failed_windows": 482,
+    "recovered_only_by_manual_sync": 617,
+    "late_cases(available_to_first_received > 2h05m)": 616,
+    "received_after_first_hearing_date": 592,
+    "available_to_first_received": {
+      "n": 6179,
+      "unit": "hours",
+      "mean": 44.37,
+      "median": 1.25,
+      "p90": 1.99,
+      "min": 0.01,
+      "max": 1003.2
+    },
+    "available_to_first_received_late_only": {
+      "n": 616,
+      "unit": "hours",
+      "mean": 435.03,
+      "median": 425.56,
+      "p90": 837.1,
+      "min": 17.31,
+      "max": 1003.2
+    },
+    "mark_to_middleware_create_minutes": {
+      "n": 6198,
+      "unit": "minutes",
+      "mean": 4.66,
+      "median": 2.1,
+      "p90": 9.11,
+      "min": 0.3,
+      "max": 90.0
+    },
+    "mark_to_create_over_60min": 89,
+    "formula": {
+      "missing": "HC sr_no with no CCMS row (CCMS matched by case_no or stale SR number)",
+      "available_to_first_received": "min(ccms.received_at per HC record) - hc.created_at",
+      "late": "available_to_first_received > 2h + 5min (one fetch interval + firing tolerance)",
+      "invisible_to_watermark": "hc.created_at > until of the logged run whose window contains marked_government_case_at"
+    }
+  },
+  "duplicates": {
+    "duplicate_groups(HC records with >1 CCMS row)": 341,
+    "duplicate_extra_rows": 349,
+    "group_size_distribution": {
+      "2": 333,
+      "3": 8
+    },
+    "by_cause": {
+      "AUTO_FETCH twice (middleware re-send; fetch job has no upsert)": 78,
+      "SR-numbered row + regular-numbered row (manual sync matched on case_no)": 200,
+      "MANUAL_SYNC before AUTO_FETCH (auto job inserts blindly)": 61,
+      "AUTO_FETCH and MANUAL_SYNC ran concurrently (race; no lock / unique key)": 2
+    },
+    "groups_with_conflicting_aso_assignment": 259,
+    "groups_with_different_routed_department": 2,
+    "groups_drafted_twice(sent_for_vetting on >1 row)": 270,
+    "groups_ca_filed_on_>1_row": 249,
+    "same_case_no_rows_in_ccms": 149,
+    "formula": "group CCMS rows by resolved HC sr_no; duplicate = group size > 1"
+  },
+  "field_defects": {
+    "ccms_rows_wrong_first_hearing_date": 1140,
+    "of_which_reproduced_by_vendor_mm_dd_first_parse": 1140,
+    "wrong_hearing_date_rows_still_open(no ca_filed, hearing per HC >= snapshot)": 160,
+    "hc_dates_ambiguous_dd_le_12_and_dd_ne_mm": 2284,
+    "hearing_date_parser_regression": {
+      "ambiguous_rows_correct": 1264,
+      "ambiguous_rows_wrong": 1140,
+      "last_correct_received_at": "2026-06-30 18:00:29",
+      "first_wrong_received_at": "2026-07-01 12:00:31"
+    },
+    "ccms_rows_truncated_petitioner": 1593,
+    "of_which_reproduced_by_vendor_30_byte_utf8_cut": 1593,
+    "of_which_tamil_or_non_ascii": 1556,
+    "ccms_rows_with_stale_SR_case_no": 209,
+    "ccms_rows_cnr_shared_with_other_hc_records": 2279,
+    "formula": {
+      "wrong_hearing_date": "ccms.first_hearing_date != strptime(hc.first_hearing_date,'%d/%m/%Y')",
+      "truncated": "ccms.petitioner_name != hc.petitioner_name; reproduced via utf8[:30].decode(ignore)",
+      "stale_sr": "ccms.case_no starts 'SR/' while hc.case_no is regular"
+    }
+  },
+  "routing": {
+    "vendor_rule_unrouted_hc_records": 1189,
+    "vendor_rule_unrouted_share_pct": 19.2,
+    "ccms_routed_by": {
+      "AUTO": 5272,
+      "CCMS_CELL": 1191,
+      "NOT_DECIDED": 65
+    },
+    "vendor_rule_replay_vs_ccms": {
+      "AUTO rows: vendor_route == routed_department": 5272,
+      "CCMS_CELL rows: vendor_route None": 1191,
+      "NOT DECIDED rows: vendor_route None": 65
+    },
+    "unrouted_ccms_rows_by_r1_category": {
+      "R-1 secretariat dept name not in master (alias/short/typo)": 651,
+      "R-1 secretariat dept written as 'Dept.' / sub-section": 161,
+      "R-1 secretariat written as 'Department of X' (word order)": 152,
+      "R-1 field / subordinate office": 292
+    },
+    "unrouted_secretariat_aliases(R-1 names not in master)": {
+      "Human Resources Management": 32,
+      "Municipal Administration & Water Supply": 27,
+      "Home": 22,
+      "Municipal administration and water supply": 22,
+      "Municipal Administration": 20,
+      "Home, Prohibition & Excise": 18,
+      "Human Resources management": 16,
+      "Home, prohibition and excise": 14,
+      "Human resource management": 13,
+      "Revenue & Disaster Management": 12,
+      "HUMAN RESOURCE MANAGEMENT": 11,
+      "Co-operation, food and consumer protection": 11,
+      "Co-operation": 9,
+      "Commercial taxes and registration": 9,
+      "Rural Development": 9,
+      "Animal husbandry, dairying and fisheries": 8,
+      "Co-operation, Food & Consumer Protection": 8,
+      "Animal Husbandry, Dairying & Fisheries": 7,
+      "Animal Husbandry": 7,
+      "Commercial Taxes & Registration": 7,
+      "Social Welfare & Women Empowerment": 7,
+      "Co-operatoin, Food and Consumer Protection": 7,
+      "Backward Classes & Minorities Welfare": 6,
+      "PUBLIC": 6,
+      "Water resources": 6,
+      "Highways": 6,
+      "School education": 6,
+      "Revenue and disaster management": 6,
+      "Public (Protocol)": 6,
+      "Agriculture": 6,
+      "Higher education": 6,
+      "Backward Classes": 5,
+      "Youth Welfare & Sports Development": 5,
+      "Industries, investment promotion and commerce": 5,
+      "Industries, Investment Promotion & Commerce": 5,
+      "Tourism": 5,
+      "WATER RESOURCES": 5,
+      "Health": 5,
+      "Environment": 5,
+      "Labour welfare and skill development": 5,
+      "Pbulic": 5,
+      "Labour Welfare & Skill Development": 5,
+      "Housing": 5,
+      "Handlooms and textiles": 5,
+      "Social Welfare": 5,
+      "Rural development and panchayat raj": 5,
+      "Backward Classes and Mionrities Welfare": 5,
+      "Municipal Adminitsration and Water Supply": 4,
+      "PUBLIC WORKS": 4,
+      "Highways & Minor Ports": 4,
+      "Commercial Taxes": 4,
+      "Legislative assembly secretariat": 4,
+      "Public (Services.B)": 4,
+      "Municipal Admniistration and Water Supply": 4,
+      "Social welfare and women empowerment": 4,
+      "Revenue and Disaster Mnaagement": 4,
+      "Adi Drvaidar and Tribal Welfare": 4,
+      "Housing & Urban Development": 4,
+      "TRANSPORT": 4,
+      "Adi Dravidar": 4,
+      "Labour Welfare": 4,
+      "Pbulic Works": 4,
+      "Tourism, Culture & Religious Endowments": 3,
+      "Public (Services.A)": 3,
+      "Environment, Climate Change & Forests": 3,
+      "Adi Dravidar & Tribal Welfare": 3,
+      "Human Resource Manageemnt": 3,
+      "Co-opreation, Food and Consumer Protection": 3,
+      "Welfare of Diffeerntly Abled Persons": 3,
+      "Natural resources": 3,
+      "Tourism, Culture and Religious Endowemnts": 3,
+      "ENERGY": 3,
+      "Home, Prohbiition and Excise": 3,
+      "Revenue": 3,
+      "Welfare of Diffreently Abled Persons": 3,
+      "Health and Family Wlefare": 2,
+      "SCHOOL EDUCATION": 2,
+      "Tourism, culture and religious endowments": 2,
+      "Municipal Administartion and Water Supply": 2,
+      "Municipal Admiinstration and Water Supply": 2,
+      "Environment, climate change and forests": 2,
+      "Animal Husbanrdy, Dairying and Fisheries": 2,
+      "Agriculture & Farmers Welfare": 2,
+      "Municipal Administrtaion and Water Supply": 2,
+      "Health & Family Welfare": 2,
+      "Public (Special.A)": 2,
+      "Home, Proihbition and Excise": 2,
+      "Agriculture and farmers welfare": 2,
+      "Planning and Develompent": 2,
+      "Backward classes and minorities welfare": 2,
+      "Health and Family Weflare": 2,
+      "Health and Family Welfrae": 2,
+      "HIGHER EDUCATION": 2,
+      "Tamil Developmnet and Information": 2,
+      "Industries": 2,
+      "Labour Welfare and Skill Dveelopment": 2,
+      "Animal Husabndry, Dairying and Fisheries": 2,
+      "Fniance": 2,
+      "Backward Classes and Mniorities Welfare": 2,
+      "Human Resource Mangaement": 2,
+      "Social Welfare and Women Empowermnet": 2,
+      "Commercial Taxes and Registartion": 2,
+      "Co-opertaion, Food and Consumer Protection": 2,
+      "Municipal Administraiton and Water Supply": 2,
+      "Labour Welfare and Skill Deveolpment": 2,
+      "Higwhays and Minor Ports": 2,
+      "Natural Resuorces": 2,
+      "Agricutlure and Farmers Welfare": 2,
+      "Special programme implementation": 2,
+      "Co-oepration, Food and Consumer Protection": 1,
+      "Backward Classes and Minoriites Welfare": 1,
+      "SPECIAL PROGRAMME IMPLEMENTATION": 1,
+      "School Educatoin": 1,
+      "Animal Husbnadry, Dairying and Fisheries": 1,
+      "Planning and Deveolpment": 1,
+      "LAW": 1,
+      "Pubilc": 1,
+      "Pulbic": 1,
+      "Higher Eductaion": 1,
+      "Housing and Urban Develpoment": 1,
+      "Housing and urban development": 1,
+      "Municipal Adimnistration and Water Supply": 1,
+      "Revenue and Disaster Manaegment": 1,
+      "Adi Draivdar and Tribal Welfare": 1,
+      "Social Welfare and Women Emopwerment": 1,
+      "Argiculture and Farmers Welfare": 1,
+      "Labour Welfare and Skill Developemnt": 1,
+      "Social Welfare and Women Epmowerment": 1,
+      "Hadnlooms and Textiles": 1,
+      "Water Resoruces": 1,
+      "Information technology and digital services": 1,
+      "Rural Development & Panchayat Raj": 1,
+      "Animal Husbandyr, Dairying and Fisheries": 1,
+      "Fiannce": 1,
+      "Special Programme Implemetnation": 1,
+      "Revenue and Disaster Managmeent": 1,
+      "Human Resource Managmeent": 1,
+      "Higher Edcuation": 1,
+      "Municipal Amdinistration and Water Supply": 1,
+      "Planning and Developmnet": 1,
+      "Finacne": 1,
+      "Enregy": 1,
+      "Higher Eduaction": 1,
+      "LEGISLATIVE ASSEMBLY SECRETARIAT": 1,
+      "Idnustries, Investment Promotion and Commerce": 1,
+      "Rural Deveolpment and Panchayat Raj": 1,
+      "NATURAL RESOURCES": 1,
+      "Rural Devleopment and Panchayat Raj": 1,
+      "Home, Prohiibtion and Excise": 1,
+      "Co-operatino, Food and Consumer Protection": 1,
+      "Rural Dveelopment and Panchayat Raj": 1,
+      "Municipal Adminsitration and Water Supply": 1,
+      "Housing and Urban Developemnt": 1,
+      "Pulbic Works": 1,
+      "Commercial Taxes and Registraiton": 1,
+      "Social Welfare and Women Empwoerment": 1,
+      "C-ooperation, Food and Consumer Protection": 1,
+      "Tamil Development & Information": 1,
+      "FINANCE": 1,
+      "Social Welfare and Women Empowrement": 1,
+      "Welfare of differently abled persons": 1,
+      "Commercial Taxes and Regsitration": 1,
+      "Highways and minor ports": 1
+    },
+    "unrouted_field_offices": {
+      "R-1 field / subordinate office: Directorate / field officer": 91,
+      "R-1 field / subordinate office: Police officer": 42,
+      "R-1 field / subordinate office: Municipality / Corporation": 35,
+      "R-1 field / subordinate office: Registrar": 29,
+      "R-1 field / subordinate office: Panchayat / BDO": 28,
+      "R-1 field / subordinate office: Statutory authority (Member Secretary)": 21,
+      "R-1 field / subordinate office: Government institution head (Dean/Principal)": 20,
+      "R-1 field / subordinate office: District Collector": 14,
+      "R-1 field / subordinate office: Tahsildar": 12
+    },
+    "ccms_cell_manual_routing_delay_days": {
+      "n": 1191,
+      "unit": "days",
+      "mean": 14.09,
+      "median": 12.84,
+      "p90": 24.04,
+      "min": 1.17,
+      "max": 57.67
+    },
+    "not_decided_open_cases": 65,
+    "not_decided_age_days_at_snapshot": {
+      "n": 65,
+      "unit": "days",
+      "mean": 5.85,
+      "median": 3.9,
+      "p90": 12.27,
+      "min": 0.54,
+      "max": 20.62
+    },
+    "not_decided_with_hc_hearing_before_snapshot": 14,
+    "section_rejections": 371,
+    "section_rejections_by_routing_source": {
+      "AUTO": 288,
+      "CCMS_CELL": 83
+    },
+    "section_rejection_rate_pct_by_routing_source": {
+      "AUTO": 5.5,
+      "CCMS_CELL": 7.0,
+      "NOT_DECIDED": 0.0
+    },
+    "rejected_never_reassigned": 21,
+    "rejected_to_reassigned_days": {
+      "n": 350,
+      "unit": "days",
+      "mean": 14.8,
+      "median": 13.29,
+      "p90": 24.19,
+      "min": 2.12,
+      "max": 54.94
+    },
+    "formula": {
+      "vendor_rule": "regex 'Government,\\s*(.+?)\\s+Department,' on R-1, exact match against departments.txt",
+      "ccms_cell_delay": "routed_at - received_at where routed_by = CCMS_CELL",
+      "not_decided": "routed_department empty",
+      "rejected_never_reassigned": "rejected_by_section_at set and reassigned_at empty"
+    }
+  },
+  "stage_delays": {
+    "high_court_side": {
+      "efiled_at -> registered_sr_at [Madras]": {
+        "n": 2848,
+        "unit": "days",
+        "mean": 1.24,
+        "median": 0.87,
+        "p90": 3.07,
+        "min": 0.06,
+        "max": 5.71,
+        "from": "efiled_at",
+        "to": "registered_sr_at",
+        "rows_with_from_but_missing_to": 0,
+        "negative_durations": 0
+      },
+      "efiled_at -> registered_sr_at [Madurai Bench]": {
+        "n": 3350,
+        "unit": "days",
+        "mean": 1.24,
+        "median": 0.89,
+        "p90": 3.05,
+        "min": 0.06,
+        "max": 4.78,
+        "from": "efiled_at",
+        "to": "registered_sr_at",
+        "rows_with_from_but_missing_to": 0,
+        "negative_durations": 0
+      },
+      "efiled_at -> registered_sr_at [all]": {
+        "n": 6198,
+        "unit": "days",
+        "mean": 1.24,
+        "median": 0.88,
+        "p90": 3.06,
+        "min": 0.06,
+        "max": 5.71,
+        "from": "efiled_at",
+        "to": "registered_sr_at",
+        "rows_with_from_but_missing_to": 0,
+        "negative_durations": 0
+      },
+      "registered_sr_at -> cnr_issued_at [Madras]": {
+        "n": 2848,
+        "unit": "days",
+        "mean": 3.59,
+        "median": 2.21,
+        "p90": 9.69,
+        "min": 0.16,
+        "max": 20.72,
+        "from": "registered_sr_at",
+        "to": "cnr_issued_at",
+        "rows_with_from_but_missing_to": 0,
+        "negative_durations": 0
+      },
+      "registered_sr_at -> cnr_issued_at [Madurai Bench]": {
+        "n": 3350,
+        "unit": "days",
+        "mean": 3.42,
+        "median": 2.16,
+        "p90": 8.71,
+        "min": 0.16,
+        "max": 20.15,
+        "from": "registered_sr_at",
+        "to": "cnr_issued_at",
+        "rows_with_from_but_missing_to": 0,
+        "negative_durations": 0
+      },
+      "registered_sr_at -> cnr_issued_at [all]": {
+        "n": 6198,
+        "unit": "days",
+        "mean": 3.5,
+        "median": 2.18,
+        "p90": 9.07,
+        "min": 0.16,
+        "max": 20.72,
+        "from": "registered_sr_at",
+        "to": "cnr_issued_at",
+        "rows_with_from_but_missing_to": 0,
+        "negative_durations": 0
+      },
+      "cnr_issued_at -> marked_government_case_at [Madras]": {
+        "n": 2848,
+        "unit": "days",
+        "mean": 7.47,
+        "median": 6.7,
+        "p90": 13.83,
+        "min": 0.14,
+        "max": 35.81,
+        "from": "cnr_issued_at",
+        "to": "marked_government_case_at",
+        "rows_with_from_but_missing_to": 0,
+        "negative_durations": 0
+      },
+      "cnr_issued_at -> marked_government_case_at [Madurai Bench]": {
+        "n": 3350,
+        "unit": "days",
+        "mean": 10.72,
+        "median": 8.81,
+        "p90": 19.8,
+        "min": 0.31,
+        "max": 41.0,
+        "from": "cnr_issued_at",
+        "to": "marked_government_case_at",
+        "rows_with_from_but_missing_to": 0,
+        "negative_durations": 0
+      },
+      "cnr_issued_at -> marked_government_case_at [all]": {
+        "n": 6198,
+        "unit": "days",
+        "mean": 9.23,
+        "median": 7.26,
+        "p90": 17.07,
+        "min": 0.14,
+        "max": 41.0,
+        "from": "cnr_issued_at",
+        "to": "marked_government_case_at",
+        "rows_with_from_but_missing_to": 0,
+        "negative_durations": 0
+      },
+      "marked_government_case_at -> created_at [Madras]": {
+        "n": 2848,
+        "unit": "hours",
+        "mean": 0.08,
+        "median": 0.03,
+        "p90": 0.16,
+        "min": 0.01,
+        "max": 1.49,
+        "from": "marked_government_case_at",
+        "to": "created_at",
+        "rows_with_from_but_missing_to": 0,
+        "negative_durations": 0
+      },
+      "marked_government_case_at -> created_at [Madurai Bench]": {
+        "n": 3350,
+        "unit": "hours",
+        "mean": 0.08,
+        "median": 0.04,
+        "p90": 0.15,
+        "min": 0.01,
+        "max": 1.5,
+        "from": "marked_government_case_at",
+        "to": "created_at",
+        "rows_with_from_but_missing_to": 0,
+        "negative_durations": 0
+      },
+      "marked_government_case_at -> created_at [all]": {
+        "n": 6198,
+        "unit": "hours",
+        "mean": 0.08,
+        "median": 0.04,
+        "p90": 0.15,
+        "min": 0.01,
+        "max": 1.5,
+        "from": "marked_government_case_at",
+        "to": "created_at",
+        "rows_with_from_but_missing_to": 0,
+        "negative_durations": 0
+      }
+    },
+    "ccms_side(primary row per HC case)": {
+      "hc_created_at -> received_at": {
+        "n": 6179,
+        "unit": "days",
+        "mean": 1.85,
+        "median": 0.05,
+        "p90": 0.08,
+        "min": 0.0,
+        "max": 41.8,
+        "from": "hc_created_at",
+        "to": "received_at",
+        "rows_with_from_but_missing_to": 0,
+        "negative_durations": 0
+      },
+      "received_at -> routed_at": {
+        "n": 6122,
+        "unit": "days",
+        "mean": 2.59,
+        "median": 0.0,
+        "p90": 12.0,
+        "min": 0.0,
+        "max": 57.67,
+        "from": "received_at",
+        "to": "routed_at",
+        "rows_with_from_but_missing_to": 57,
+        "negative_durations": 0
+      },
+      "routed_at -> admin_actioned_at": {
+        "n": 6055,
+        "unit": "days",
+        "mean": 2.68,
+        "median": 1.2,
+        "p90": 6.88,
+        "min": 0.0,
+        "max": 24.06,
+        "from": "routed_at",
+        "to": "admin_actioned_at",
+        "rows_with_from_but_missing_to": 67,
+        "negative_durations": 0
+      },
+      "aso_assigned_at -> aso_first_viewed_at": {
+        "n": 5922,
+        "unit": "days",
+        "mean": 6.66,
+        "median": 3.83,
+        "p90": 16.18,
+        "min": 0.0,
+        "max": 119.02,
+        "from": "aso_assigned_at",
+        "to": "aso_first_viewed_at",
+        "rows_with_from_but_missing_to": 133,
+        "negative_durations": 0
+      },
+      "aso_first_viewed_at -> sent_for_vetting_at": {
+        "n": 4527,
+        "unit": "days",
+        "mean": 15.56,
+        "median": 13.95,
+        "p90": 23.28,
+        "min": 3.18,
+        "max": 76.29,
+        "from": "aso_first_viewed_at",
+        "to": "sent_for_vetting_at",
+        "rows_with_from_but_missing_to": 1395,
+        "negative_durations": 0
+      },
+      "sent_for_vetting_at -> vetted_at": {
+        "n": 4455,
+        "unit": "days",
+        "mean": 3.84,
+        "median": 2.79,
+        "p90": 8.89,
+        "min": 0.11,
+        "max": 18.06,
+        "from": "sent_for_vetting_at",
+        "to": "vetted_at",
+        "rows_with_from_but_missing_to": 72,
+        "negative_durations": 0
+      },
+      "sent_for_vetting_at -> lo_returned_at": {
+        "n": 1127,
+        "unit": "days",
+        "mean": 2.36,
+        "median": 1.9,
+        "p90": 4.69,
+        "min": 0.12,
+        "max": 7.8,
+        "from": "sent_for_vetting_at",
+        "to": "lo_returned_at",
+        "rows_with_from_but_missing_to": 3400,
+        "negative_durations": 0
+      },
+      "vetted_at -> secretary_approved_at": {
+        "n": 4250,
+        "unit": "days",
+        "mean": 9.97,
+        "median": 9.07,
+        "p90": 15.03,
+        "min": 2.02,
+        "max": 26.23,
+        "from": "vetted_at",
+        "to": "secretary_approved_at",
+        "rows_with_from_but_missing_to": 205,
+        "negative_durations": 0
+      },
+      "secretary_approved_at -> ca_filed_at": {
+        "n": 4219,
+        "unit": "days",
+        "mean": 2.14,
+        "median": 1.74,
+        "p90": 4.1,
+        "min": 0.16,
+        "max": 10.0,
+        "from": "secretary_approved_at",
+        "to": "ca_filed_at",
+        "rows_with_from_but_missing_to": 31,
+        "negative_durations": 0
+      },
+      "efiled_at -> received_at": {
+        "n": 6179,
+        "unit": "days",
+        "mean": 15.82,
+        "median": 13.64,
+        "p90": 27.97,
+        "min": 1.95,
+        "max": 70.09,
+        "from": "efiled_at",
+        "to": "received_at",
+        "rows_with_from_but_missing_to": 0,
+        "negative_durations": 0
+      },
+      "received_at -> ca_filed_at": {
+        "n": 4219,
+        "unit": "days",
+        "mean": 43.03,
+        "median": 40.71,
+        "p90": 61.05,
+        "min": 16.95,
+        "max": 128.75,
+        "from": "received_at",
+        "to": "ca_filed_at",
+        "rows_with_from_but_missing_to": 1960,
+        "negative_durations": 0
+      },
+      "efiled_at -> aso_first_viewed_at": {
+        "n": 5922,
+        "unit": "days",
+        "mean": 27.65,
+        "median": 24.16,
+        "p90": 47.63,
+        "min": 2.83,
+        "max": 155.6,
+        "from": "efiled_at",
+        "to": "aso_first_viewed_at",
+        "rows_with_from_but_missing_to": 257,
+        "negative_durations": 0
+      }
+    },
+    "counter_affidavit": {
+      "cases_with_ca_due_date": 4979,
+      "ca_filed": 4219,
+      "ca_filed_after_due_date": 2672,
+      "ca_filed_late_pct": 63.3,
+      "ca_days_late(filed - due, late only)": {
+        "n": 2672,
+        "unit": "days",
+        "mean": 18.71,
+        "median": 15.0,
+        "p90": 39.0,
+        "min": 1,
+        "max": 104
+      },
+      "ca_not_filed": 760,
+      "ca_not_filed_and_overdue_at_snapshot": 242,
+      "wmp_rows_without_due_date(expected)": 1200,
+      "non_wmp_rows_without_due_date": 0
+    },
+    "received_in_ccms_after_first_hearing(HC date)": 592,
+    "aso_first_view_after_first_hearing(HC date)": 2224,
+    "paper_steps_not_recorded": [
+      "Under Secretary review (inside aso_first_viewed -> sent_for_vetting)",
+      "Law Department review (inside vetted -> secretary_approved)"
+    ],
+    "formula": "stage = later_ts - earlier_ts on the earliest-received CCMS row per HC case; only rows with both timestamps; days"
+  },
+  "officer_activity": {
+    "users_by_role": {
+      "DEPT_ADMIN": 38,
+      "SECTION_ASO": 174,
+      "CCMS_CELL": 1
+    },
+    "departments_with_users": 38,
+    "logins_total": 19532,
+    "logins_by_role": {
+      "DEPT_ADMIN": 5596,
+      "SECTION_ASO": 13851,
+      "CCMS_CELL": 85
+    },
+    "days_between_login_days_by_role": {
+      "DEPT_ADMIN": {
+        "n": 3786,
+        "unit": "days",
+        "mean": 3.21,
+        "median": 2.0,
+        "p90": 7.0,
+        "min": 1,
+        "max": 26
+      },
+      "SECTION_ASO": {
+        "n": 10412,
+        "unit": "days",
+        "mean": 5.19,
+        "median": 3.0,
+        "p90": 12.0,
+        "min": 1,
+        "max": 126
+      },
+      "CCMS_CELL": {
+        "n": 62,
+        "unit": "days",
+        "mean": 5.18,
+        "median": 5.0,
+        "p90": 10.7,
+        "min": 1,
+        "max": 23
+      }
+    },
+    "active_days_per_week_per_user_by_role": {
+      "DEPT_ADMIN": {
+        "n": 38,
+        "unit": "days/week",
+        "mean": 2.19,
+        "median": 2.13,
+        "p90": 3.37,
+        "min": 0.87,
+        "max": 3.88
+      },
+      "SECTION_ASO": {
+        "n": 174,
+        "unit": "days/week",
+        "mean": 1.35,
+        "median": 1.19,
+        "p90": 2.41,
+        "min": 0.28,
+        "max": 3.55
+      },
+      "CCMS_CELL": {
+        "n": 1,
+        "unit": "days/week",
+        "mean": 1.37,
+        "median": 1.37,
+        "p90": 1.37,
+        "min": 1.37,
+        "max": 1.37
+      }
+    },
+    "users_never_logged_in": [],
+    "aso_first_viewed_at_equals_next_login_of_that_aso(±60s)": {
+      "checked": 6238,
+      "match": 5888,
+      "no_login_after_assignment": 1
+    },
+    "formula": "per user: sorted distinct login dates; gap = consecutive date difference; first_view check = next login >= aso_assigned_at"
+  },
+  "whatsapp": {
+    "messages_total": 10756,
+    "by_template": {
+      "CCMS_LOGIN_OTP": 10756
+    },
+    "by_status": {
+      "DELIVERED": 10756
+    },
+    "delivery_failures": 0,
+    "case_notification_messages": 0,
+    "recipients_resolvable_to_a_user(masked xxXXXXyy)": 10756,
+    "masked_numbers_shared_by_>1_user": 15,
+    "users_with_whatsapp_number": 213,
+    "otp_followed_by_login_within_10min": 10755,
+    "otp_to_login_seconds": {
+      "n": 10756,
+      "unit": "seconds",
+      "mean": 55.15,
+      "median": 55.0,
+      "p90": 84.0,
+      "min": -18.0,
+      "max": 90.0
+    },
+    "logins_vs_otps": {
+      "logins": 19532,
+      "otps": 10756
+    },
+    "formula": "parsed every gateway line; recipient matched to users by first2+XXXX+last2 of mobile_whatsapp"
+  },
+  "distribution": {
+    "status_primary_rows": {
+      "0 Not decided (unrouted)": 57,
+      "1 With department admin": 67,
+      "1b Rejected by section, awaiting admin": 21,
+      "2 With ASO (drafting)": 1507,
+      "3 With law officer": 72,
+      "4a Vetted, awaiting Secretary": 205,
+      "4b Approved, awaiting filing": 31,
+      "5 CA filed": 4219
+    },
+    "status_all_ccms_rows": {
+      "0 Not decided (unrouted)": 65,
+      "1 With department admin": 73,
+      "1b Rejected by section, awaiting admin": 21,
+      "2 With ASO (drafting)": 1561,
+      "3 With law officer": 77,
+      "4a Vetted, awaiting Secretary": 219,
+      "4b Approved, awaiting filing": 35,
+      "5 CA filed": 4477
+    },
+    "pending(not CA filed, primary rows)": 1960,
+    "unassigned_to_aso(primary rows, no aso_user_id)": 124,
+    "assigned_but_never_viewed(open)": 133,
+    "by_department": {
+      "Revenue and Disaster Management": {
+        "5 CA filed": 397,
+        "2 With ASO (drafting)": 156,
+        "4a Vetted, awaiting Secretary": 22,
+        "4b Approved, awaiting filing": 2,
+        "3 With law officer": 9,
+        "1b Rejected by section, awaiting admin": 4,
+        "1 With department admin": 1,
+        "total": 591
+      },
+      "School Education": {
+        "5 CA filed": 314,
+        "2 With ASO (drafting)": 96,
+        "3 With law officer": 6,
+        "4a Vetted, awaiting Secretary": 21,
+        "4b Approved, awaiting filing": 3,
+        "1b Rejected by section, awaiting admin": 4,
+        "1 With department admin": 8,
+        "total": 452
+      },
+      "Home, Prohibition and Excise": {
+        "5 CA filed": 281,
+        "2 With ASO (drafting)": 93,
+        "4a Vetted, awaiting Secretary": 22,
+        "4b Approved, awaiting filing": 5,
+        "3 With law officer": 5,
+        "1b Rejected by section, awaiting admin": 2,
+        "1 With department admin": 12,
+        "total": 420
+      },
+      "Municipal Administration and Water Supply": {
+        "5 CA filed": 290,
+        "2 With ASO (drafting)": 76,
+        "4a Vetted, awaiting Secretary": 18,
+        "4b Approved, awaiting filing": 3,
+        "3 With law officer": 6,
+        "1 With department admin": 15,
+        "1b Rejected by section, awaiting admin": 1,
+        "total": 409
+      },
+      "Health and Family Welfare": {
+        "5 CA filed": 204,
+        "2 With ASO (drafting)": 93,
+        "4a Vetted, awaiting Secretary": 5,
+        "4b Approved, awaiting filing": 1,
+        "total": 303
+      },
+      "Rural Development and Panchayat Raj": {
+        "5 CA filed": 217,
+        "2 With ASO (drafting)": 67,
+        "4a Vetted, awaiting Secretary": 11,
+        "4b Approved, awaiting filing": 1,
+        "3 With law officer": 3,
+        "total": 299
+      },
+      "Human Resource Management": {
+        "5 CA filed": 185,
+        "2 With ASO (drafting)": 46,
+        "4a Vetted, awaiting Secretary": 8,
+        "3 With law officer": 3,
+        "4b Approved, awaiting filing": 2,
+        "1b Rejected by section, awaiting admin": 1,
+        "1 With department admin": 6,
+        "total": 251
+      },
+      "Transport": {
+        "5 CA filed": 162,
+        "2 With ASO (drafting)": 37,
+        "3 With law officer": 6,
+        "4b Approved, awaiting filing": 1,
+        "4a Vetted, awaiting Secretary": 6,
+        "1b Rejected by section, awaiting admin": 1,
+        "1 With department admin": 5,
+        "total": 218
+      },
+      "Higher Education": {
+        "2 With ASO (drafting)": 62,
+        "5 CA filed": 147,
+        "3 With law officer": 3,
+        "4a Vetted, awaiting Secretary": 2,
+        "1b Rejected by section, awaiting admin": 1,
+        "total": 215
+      },
+      "Co-operation, Food and Consumer Protection": {
+        "2 With ASO (drafting)": 51,
+        "5 CA filed": 141,
+        "4a Vetted, awaiting Secretary": 6,
+        "3 With law officer": 9,
+        "total": 207
+      },
+      "Commercial Taxes and Registration": {
+        "5 CA filed": 136,
+        "2 With ASO (drafting)": 48,
+        "3 With law officer": 1,
+        "4a Vetted, awaiting Secretary": 2,
+        "total": 187
+      },
+      "Energy": {
+        "5 CA filed": 137,
+        "2 With ASO (drafting)": 41,
+        "4a Vetted, awaiting Secretary": 5,
+        "3 With law officer": 2,
+        "1b Rejected by section, awaiting admin": 1,
+        "total": 186
+      },
+      "Housing and Urban Development": {
+        "5 CA filed": 127,
+        "2 With ASO (drafting)": 51,
+        "4a Vetted, awaiting Secretary": 7,
+        "3 With law officer": 1,
+        "total": 186
+      },
+      "Water Resources": {
+        "5 CA filed": 100,
+        "2 With ASO (drafting)": 47,
+        "4a Vetted, awaiting Secretary": 7,
+        "4b Approved, awaiting filing": 1,
+        "3 With law officer": 2,
+        "1 With department admin": 1,
+        "total": 158
+      },
+      "Public": {
+        "5 CA filed": 99,
+        "2 With ASO (drafting)": 40,
+        "4b Approved, awaiting filing": 3,
+        "4a Vetted, awaiting Secretary": 6,
+        "3 With law officer": 2,
+        "1 With department admin": 2,
+        "total": 152
+      },
+      "Public Works": {
+        "5 CA filed": 95,
+        "2 With ASO (drafting)": 30,
+        "3 With law officer": 1,
+        "4a Vetted, awaiting Secretary": 6,
+        "4b Approved, awaiting filing": 1,
+        "1b Rejected by section, awaiting admin": 1,
+        "1 With department admin": 7,
+        "total": 141
+      },
+      "Tourism, Culture and Religious Endowments": {
+        "5 CA filed": 96,
+        "2 With ASO (drafting)": 36,
+        "4a Vetted, awaiting Secretary": 2,
+        "4b Approved, awaiting filing": 1,
+        "total": 135
+      },
+      "Labour Welfare and Skill Development": {
+        "5 CA filed": 95,
+        "2 With ASO (drafting)": 31,
+        "4b Approved, awaiting filing": 1,
+        "4a Vetted, awaiting Secretary": 3,
+        "3 With law officer": 2,
+        "1 With department admin": 1,
+        "total": 133
+      },
+      "Finance": {
+        "5 CA filed": 89,
+        "2 With ASO (drafting)": 37,
+        "4b Approved, awaiting filing": 1,
+        "3 With law officer": 4,
+        "4a Vetted, awaiting Secretary": 1,
+        "1 With department admin": 1,
+        "total": 133
+      },
+      "Highways and Minor Ports": {
+        "5 CA filed": 83,
+        "2 With ASO (drafting)": 36,
+        "4a Vetted, awaiting Secretary": 7,
+        "3 With law officer": 1,
+        "1 With department admin": 3,
+        "total": 130
+      },
+      "Agriculture and Farmers Welfare": {
+        "5 CA filed": 86,
+        "2 With ASO (drafting)": 31,
+        "4a Vetted, awaiting Secretary": 8,
+        "1b Rejected by section, awaiting admin": 1,
+        "total": 126
+      },
+      "Social Welfare and Women Empowerment": {
+        "5 CA filed": 78,
+        "2 With ASO (drafting)": 31,
+        "4b Approved, awaiting filing": 2,
+        "4a Vetted, awaiting Secretary": 3,
+        "3 With law officer": 1,
+        "total": 115
+      },
+      "Backward Classes and Minorities Welfare": {
+        "5 CA filed": 74,
+        "2 With ASO (drafting)": 38,
+        "4b Approved, awaiting filing": 1,
+        "4a Vetted, awaiting Secretary": 1,
+        "total": 114
+      },
+      "Natural Resources": {
+        "5 CA filed": 62,
+        "2 With ASO (drafting)": 27,
+        "4a Vetted, awaiting Secretary": 1,
+        "1b Rejected by section, awaiting admin": 1,
+        "total": 91
+      },
+      "Environment, Climate Change and Forests": {
+        "5 CA filed": 63,
+        "2 With ASO (drafting)": 25,
+        "4a Vetted, awaiting Secretary": 3,
+        "total": 91
+      },
+      "Animal Husbandry, Dairying and Fisheries": {
+        "5 CA filed": 53,
+        "2 With ASO (drafting)": 21,
+        "4a Vetted, awaiting Secretary": 3,
+        "4b Approved, awaiting filing": 1,
+        "1b Rejected by section, awaiting admin": 1,
+        "total": 79
+      },
+      "Industries, Investment Promotion and Commerce": {
+        "5 CA filed": 54,
+        "2 With ASO (drafting)": 19,
+        "4a Vetted, awaiting Secretary": 2,
+        "3 With law officer": 2,
+        "total": 77
+      },
+      "Adi Dravidar and Tribal Welfare": {
+        "5 CA filed": 45,
+        "2 With ASO (drafting)": 14,
+        "4a Vetted, awaiting Secretary": 5,
+        "total": 64
+      },
+      "(Not decided)": {
+        "0 Not decided (unrouted)": 57,
+        "total": 57
+      },
+      "Handlooms and Textiles": {
+        "5 CA filed": 32,
+        "2 With ASO (drafting)": 18,
+        "4a Vetted, awaiting Secretary": 1,
+        "3 With law officer": 1,
+        "total": 52
+      },
+      "Planning and Development": {
+        "5 CA filed": 35,
+        "2 With ASO (drafting)": 15,
+        "4a Vetted, awaiting Secretary": 2,
+        "total": 52
+      },
+      "Law": {
+        "2 With ASO (drafting)": 13,
+        "5 CA filed": 35,
+        "4a Vetted, awaiting Secretary": 2,
+        "1 With department admin": 1,
+        "total": 51
+      },
+      "Legislative Assembly Secretariat": {
+        "5 CA filed": 36,
+        "2 With ASO (drafting)": 13,
+        "4a Vetted, awaiting Secretary": 1,
+        "3 With law officer": 1,
+        "total": 51
+      },
+      "Information Technology and Digital Services": {
+        "5 CA filed": 34,
+        "2 With ASO (drafting)": 9,
+        "1b Rejected by section, awaiting admin": 1,
+        "4a Vetted, awaiting Secretary": 2,
+        "1 With department admin": 3,
+        "total": 49
+      },
+      "Special Programme Implementation": {
+        "5 CA filed": 35,
+        "2 With ASO (drafting)": 14,
+        "total": 49
+      },
+      "Micro, Small and Medium Enterprises": {
+        "2 With ASO (drafting)": 15,
+        "5 CA filed": 30,
+        "1b Rejected by section, awaiting admin": 1,
+        "4a Vetted, awaiting Secretary": 1,
+        "total": 47
+      },
+      "Welfare of Differently Abled Persons": {
+        "5 CA filed": 28,
+        "2 With ASO (drafting)": 15,
+        "1 With department admin": 1,
+        "total": 44
+      },
+      "Youth Welfare and Sports Development": {
+        "5 CA filed": 26,
+        "2 With ASO (drafting)": 7,
+        "4a Vetted, awaiting Secretary": 1,
+        "total": 34
+      },
+      "Tamil Development and Information": {
+        "5 CA filed": 18,
+        "2 With ASO (drafting)": 8,
+        "4a Vetted, awaiting Secretary": 2,
+        "4b Approved, awaiting filing": 1,
+        "3 With law officer": 1,
+        "total": 30
+      }
+    },
+    "by_court_hc": {
+      "Madras": 2848,
+      "Madurai Bench": 3350
+    },
+    "by_case_type_hc": {
+      "WP": 3807,
+      "CRP": 281,
+      "WA": 592,
+      "WMP": 1204,
+      "CONT P": 314
+    },
+    "departments_in_master": 38,
+    "departments_csv_equals_departments_txt": true,
+    "formula": "status derived from the latest non-empty workflow timestamp on the primary (earliest) CCMS row per HC case"
+  },
+  "senthil_case": {
+    "see": "analysis/senthil_case_timeline.json",
+    "ccms_case_id": "106437",
+    "available_to_received_days": 7.8,
+    "received_to_hearing_days": 5,
+    "routed": false,
+    "notified": false
+  },
+  "ticket_checks": {
+    "T-102 CONT P/1864/2026": {
+      "ccms_rows": [
+        [
+          "106483",
+          "MANUAL_SYNC",
+          "2026-11-20 11:20:42",
+          "U1145"
+        ],
+        [
+          "106499",
+          "AUTO_FETCH",
+          "2026-11-20 12:00:31",
+          "U1152"
+        ]
+      ],
+      "finding": "CONFIRMED duplicate: manual sync inserted it at 11:20, then the 12:00 auto run inserted it again; admin assigned each row to a different ASO."
+    },
+    "T-103 WP/35839/2026": {
+      "hc": "நா. ராஜேஸ்வரி",
+      "ccms": "நா. ராஜேஸ்வ",
+      "finding": "CONFIRMED: sanitize() cuts UTF-8 at 30 bytes; Tamil = 3 bytes/char."
+    },
+    "T-104 WP/31885/2026": {
+      "hc": "02/12/2026",
+      "ccms": "2026-02-12",
+      "finding": "CONFIRMED: parse_hearing_date tries %m/%d/%Y first; 02/12 read as Feb 12. 1140 rows affected."
+    },
+    "T-105 WP/41118/2026": {
+      "r1": "R-1 The Commissioner, Attur Municipality",
+      "ccms_routed": "NOT DECIDED",
+      "finding": "CONFIRMED: R-1 is a Municipality Commissioner -> unrouted, never hand-routed. Nodal officer cannot see it."
+    },
+    "T-106 WP/30456/2026": {
+      "rejected": "2026-10-29 16:31:05",
+      "reassigned": null,
+      "r1": "R-1 The Secretary to Government, Human Resources Management Department, Secretariat, Chennai 600 009",
+      "finding": "CONFIRMED: rejected 29 Oct, never reassigned; sits in the admin's rejected menu with no alert. Hearing date also wrong in CCMS (2026-08-10 vs HC 08/10/2026)."
+    }
+  },
+  "ai_datasets": {
+    "labelled_rows": 2000,
+    "unlabelled_rows": 500,
+    "is_state_respondent": {
+      "Y": 1134,
+      "N": 866
+    },
+    "state_respondent_without_department": 0,
+    "labelled_departments_not_in_master": [],
+    "distinct_labelled_departments": 38,
+    "vendor_rule_recall_on_state_Y": 37.7,
+    "tamil_petitioner_rows": 836
+  }
+}

@@ -1,0 +1,225 @@
+{
+  "facts": {
+    "case_no": "WP/47321/2026",
+    "sr_no": "SR/44201/2026",
+    "cnr": "HCMA013559382026",
+    "court": "Madras",
+    "case_type": "WP",
+    "petitioner": "M. Kannappan",
+    "respondents": [
+      "R-1 The Secretary to Government, Public (Services.B) Dept., Secretariat, Chennai 600 009",
+      "R-2 The Tahsildar, Hosur Taluk, Tirunelveli District",
+      "R-3 The Additional Chief Secretary to Government, Human Resource Management Department, Secretariat, Chennai 600 009"
+    ],
+    "ccms_case_id": "106437",
+    "ccms_rows": 1,
+    "ccms_received_via": "MANUAL_SYNC",
+    "ccms_routed_department": null,
+    "ccms_aso_user_id": null,
+    "ccms_first_hearing_date": "2026-11-25",
+    "ca_due_date": "2026-12-16",
+    "public_department_users": [
+      {
+        "user_id": "U1133",
+        "role": "DEPT_ADMIN"
+      },
+      {
+        "user_id": "U1134",
+        "role": "SECTION_ASO"
+      },
+      {
+        "user_id": "U1135",
+        "role": "SECTION_ASO"
+      },
+      {
+        "user_id": "U1136",
+        "role": "SECTION_ASO"
+      },
+      {
+        "user_id": "U1137",
+        "role": "SECTION_ASO"
+      },
+      {
+        "user_id": "U1138",
+        "role": "SECTION_ASO"
+      }
+    ],
+    "public_users_logins_after_ingestion": {
+      "U1133": [],
+      "U1134": [],
+      "U1135": [
+        "2026-11-23 10:46:20"
+      ],
+      "U1136": [
+        "2026-11-20 13:55:04"
+      ],
+      "U1137": [],
+      "U1138": []
+    },
+    "senthil_in_ccms_users": false
+  },
+  "timeline": [
+    {
+      "timestamp_ist": "2026-11-03 16:12:00",
+      "event": "E-filed by petitioner",
+      "status": "CONFIRMED",
+      "source": "hc_middleware_cases.csv:efiled_at",
+      "detail": "Petitioner M. Kannappan; R-1 'R-1 The Secretary to Government, Public (Services.B) Dept., Secretariat, Chennai 600 009'"
+    },
+    {
+      "timestamp_ist": "2026-11-04 11:05:27",
+      "event": "Registry SR number issued",
+      "status": "CONFIRMED",
+      "source": "hc_middleware_cases.csv:registered_sr_at",
+      "detail": "SR/44201/2026"
+    },
+    {
+      "timestamp_ist": "2026-11-05 12:40:03",
+      "event": "CNR issued",
+      "status": "CONFIRMED",
+      "source": "hc_middleware_cases.csv:cnr_issued_at",
+      "detail": "HCMA013559382026"
+    },
+    {
+      "timestamp_ist": "2026-11-12 15:52:10",
+      "event": "Marked as government case (time recorded by Registry)",
+      "status": "CONFIRMED",
+      "source": "hc_middleware_cases.csv:marked_government_case_at",
+      "detail": "7.1 days after CNR. This is the field the fetch job filters on."
+    },
+    {
+      "timestamp_ist": "2026-11-12 16:00:01",
+      "event": "Fetch run for window (2026-11-12 14:00:00, 2026-11-12 16:00:00] - SUCCEEDED, case NOT returned",
+      "status": "CONFIRMED",
+      "source": "ccms_fetch.log (UTC 2026-11-12 10:30:01)",
+      "detail": "fetched=8 unrouted=1. Case's mark time falls in this window but the middleware record did not exist yet (created_at 2026-11-12 16:07:11 > run time 2026-11-12 16:00:01), so the API could not return it."
+    },
+    {
+      "timestamp_ist": "2026-11-12 16:07:11",
+      "event": "Record first stored in HC middleware (available to CCMS)",
+      "status": "CONFIRMED",
+      "source": "hc_middleware_cases.csv:created_at",
+      "detail": "15 min after the recorded mark time; already behind the watermark (last_fetched=2026-11-12 16:00:00)."
+    },
+    {
+      "timestamp_ist": "2026-11-12 18:00:01",
+      "event": "Fetch run for window (2026-11-12 16:00:00, 2026-11-12 18:00:00] - FAILED",
+      "status": "CONFIRMED",
+      "source": "ccms_fetch.log (UTC 2026-11-12 12:30:01)",
+      "detail": "error=timed out. Irrelevant to this case: its mark time (15:52) is before this window's start, so even a successful run would not return it."
+    },
+    {
+      "timestamp_ist": "2026-11-12 20:00:00",
+      "event": "Fetch run for window (2026-11-12 18:00:00, 2026-11-12 20:00:00] - FAILED",
+      "status": "CONFIRMED",
+      "source": "ccms_fetch.log (UTC 2026-11-12 14:30:00)",
+      "detail": "error=HTTP Error 503: Service Unavailable. Same - window does not cover the case. This is the 'error on the evening of 12 Nov' the CCMS cell cited (T-101)."
+    },
+    {
+      "timestamp_ist": "2026-11-20 11:25:06",
+      "event": "Ingested into CCMS by MANUAL full sync (8 days after middleware availability)",
+      "status": "CONFIRMED",
+      "source": "ccms_cases.csv:received_at/received_via; ccms_fetch.log manual sync 2026-11-20 11:20:00 IST",
+      "detail": "case_id 106437, received_via=MANUAL_SYNC; sync checked=6152 inserted=128. Delay from availability: 7.8 days."
+    },
+    {
+      "timestamp_ist": "2026-11-20 11:25:06",
+      "event": "Department routing FAILED -> 'Not Decided'",
+      "status": "CONFIRMED",
+      "source": "ccms_cases.csv:routed_department empty; code/ccms_fetch.py:route()",
+      "detail": "R-1 reads 'Public (Services.B) Dept.' - vendor regex needs 'Government, <X> Department,' so it returns None (replay: vendor_route=None). routed_by/routed_at empty at snapshot."
+    },
+    {
+      "timestamp_ist": null,
+      "event": "Routed to Public Department",
+      "status": "NOT DONE",
+      "source": "ccms_cases.csv:routed_at",
+      "detail": "Never happened before snapshot - still Not Decided."
+    },
+    {
+      "timestamp_ist": null,
+      "event": "Nodal officer approval / ASO assignment",
+      "status": "NOT DONE",
+      "source": "ccms_cases.csv:admin_actioned_at, aso_user_id",
+      "detail": "Empty. Public dept nodal officer is U1133; not possible while unrouted."
+    },
+    {
+      "timestamp_ist": null,
+      "event": "Case notification (WhatsApp/SMS/email) to department",
+      "status": "NOT DONE",
+      "source": "logs/whatsapp_gateway.log",
+      "detail": "No non-OTP template exists in the gateway log at all; 2 OTP messages to Public-dept numbers after ingestion, none about the case."
+    },
+    {
+      "timestamp_ist": "2026-11-24 08:00",
+      "event": "Mr. Senthil learns of case by phone from GP office",
+      "status": "REPORTED",
+      "source": "people/conversations.md #1",
+      "detail": "'I got the call at eight this morning' (time as stated by him)."
+    },
+    {
+      "timestamp_ist": "2026-11-24 08:40:00",
+      "event": "Help-desk ticket T-101 raised",
+      "status": "CONFIRMED",
+      "source": "tickets/helpdesk_tickets.md T-101",
+      "detail": "Listed 25 Nov 10:30, Court 39 (per GP office)."
+    },
+    {
+      "timestamp_ist": "2026-11-25",
+      "event": "First hearing",
+      "status": "CONFIRMED",
+      "source": "hc_middleware_cases.csv:first_hearing_date=25/11/2026; ccms_cases.csv=2026-11-25",
+      "detail": "CCMS hearing date is correct here (day 25 > 12, so mm/dd parse fails and dd/mm is used). CA due 2026-12-16."
+    }
+  ],
+  "failures_in_order": [
+    {
+      "n": 1,
+      "type": "CONFIRMED",
+      "where": "High Court Registry / middleware",
+      "what": "Mark time (15:52:10) recorded 15 min before the record was stored in the middleware (16:07:11) - back-dated relative to the 16:00 fetch."
+    },
+    {
+      "n": 2,
+      "type": "CONFIRMED",
+      "where": "ccms_fetch.py watermark",
+      "what": "Job selects by marked_government_case_at and advances the cursor to 'now'; any record that appears later with an older mark time is skipped forever. Root cause of the miss."
+    },
+    {
+      "n": 3,
+      "type": "CONFIRMED (not causal for this case)",
+      "where": "ccms_fetch.py failure handling",
+      "what": "Two evening runs failed (timeout 18:00, 503 20:00) with cursor saved first - those windows were lost, but they did not contain this case. The CCMS cell's explanation in T-101 is wrong."
+    },
+    {
+      "n": 4,
+      "type": "CONFIRMED",
+      "where": "Recovery process",
+      "what": "Only recovery was the monthly manual full sync, 8 days later (20 Nov 11:25), 5 days before the hearing."
+    },
+    {
+      "n": 5,
+      "type": "CONFIRMED",
+      "where": "ccms_fetch.py route()",
+      "what": "R-1 'Public (Services.B) Dept.' not matched -> Not Decided; no CCMS-cell routing in the 4 days to snapshot."
+    },
+    {
+      "n": 6,
+      "type": "CONFIRMED",
+      "where": "Notification",
+      "what": "CCMS never sends case notifications; WhatsApp gateway is used only for login OTP."
+    },
+    {
+      "n": 7,
+      "type": "CONFIRMED",
+      "where": "Monitoring",
+      "what": "No reconciliation/alert flagged an unrouted case with hearing in < 7 days."
+    }
+  ],
+  "unknowns": [
+    "Exact time the Registry clerk ticked 'government case' vs. clicked save (only one mark timestamp exists).",
+    "Whether Mr. Senthil personally holds a CCMS account - he is not in ccms_users.csv (only Public dept nodal officer U1133 and ASOs U1134-U1138).",
+    "Court hall / time of listing (only from the ticket: 10:30, Court 39).",
+    "Whether the GP office received the case through any other channel before 24 Nov."
+  ]
+}

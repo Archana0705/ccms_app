@@ -1,0 +1,380 @@
+{
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "chunks": [
+    {
+      "source": "tickets/helpdesk_tickets.md",
+      "kind": "helpdesk_ticket",
+      "ticket_id": "T-101",
+      "date": "24 Nov 2026 08:40",
+      "author": "Mr. R. Senthil, Joint Secretary, Public Department",
+      "case_numbers": [
+        "WP/47321/2026"
+      ],
+      "text": "Help-desk ticket T-101 · 24 Nov 2026 08:40 · Mr. R. Senthil, Joint Secretary, Public Department · Priority: Urgent > GP office says WP/47321/2026 is listed tomorrow 10:30, Court 39. I have never received this case in CCMS. My PA was told by the CCMS cell that the fetch had an error on the evening of 12 November, so it must have been missed then. How did this happen and what are you doing about it?",
+      "id": 0
+    },
+    {
+      "source": "tickets/helpdesk_tickets.md",
+      "kind": "helpdesk_ticket",
+      "ticket_id": "T-102",
+      "date": "21 Nov 2026",
+      "author": "ASO (user U1152), Revenue and Disaster Management Department",
+      "case_numbers": [
+        "CONT P/1864/2026"
+      ],
+      "text": "Help-desk ticket T-102 · 21 Nov 2026 · ASO (user U1152), Revenue and Disaster Management Department > CONT P/1864/2026 is in my list. My colleague (U1145) says the same case is in her list too and she has already started the counter. Which one is correct?",
+      "id": 1
+    },
+    {
+      "source": "tickets/helpdesk_tickets.md",
+      "kind": "helpdesk_ticket",
+      "ticket_id": "T-103",
+      "date": "20 Nov 2026",
+      "author": "Nodal Officer, Water Resources Department",
+      "case_numbers": [
+        "WP/35839/2026"
+      ],
+      "text": "Help-desk ticket T-103 · 20 Nov 2026 · Nodal Officer, Water Resources Department > Petitioner names are coming cut off in the case list, e.g. WP/35839/2026 shows \"நா. ராஜேஸ்வ\". It looks unprofessional in the reports we send to the Secretary.",
+      "id": 2
+    },
+    {
+      "source": "tickets/helpdesk_tickets.md",
+      "kind": "helpdesk_ticket",
+      "ticket_id": "T-104",
+      "date": "21 Nov 2026",
+      "author": "ASO, Health and Family Welfare Department",
+      "case_numbers": [
+        "WP/31885/2026"
+      ],
+      "text": "Help-desk ticket T-104 · 21 Nov 2026 · ASO, Health and Family Welfare Department > CCMS shows the first hearing of WP/31885/2026 as 12-02-2026, which has already passed. The GP says it is listed on 2 December. Which date is right? Are other dates wrong too?",
+      "id": 3
+    },
+    {
+      "source": "tickets/helpdesk_tickets.md",
+      "kind": "helpdesk_ticket",
+      "ticket_id": "T-105",
+      "date": "22 Nov 2026",
+      "author": "Nodal Officer, Municipal Administration and Water Supply Department",
+      "case_numbers": [
+        "WP/41118/2026"
+      ],
+      "text": "Help-desk ticket T-105 · 22 Nov 2026 · Nodal Officer, Municipal Administration and Water Supply Department > GP office says WP/41118/2026 (against a Municipality) is ours. I can't find it in my department's list at all.",
+      "id": 4
+    },
+    {
+      "source": "tickets/helpdesk_tickets.md",
+      "kind": "helpdesk_ticket",
+      "ticket_id": "T-106",
+      "date": "23 Nov 2026",
+      "author": "ASO (user U1093), Human Resource Management Department",
+      "case_numbers": [
+        "WP/30456/2026"
+      ],
+      "text": "Help-desk ticket T-106 · 23 Nov 2026 · ASO (user U1093), Human Resource Management Department > I rejected WP/30456/2026 on 29 Oct as \"not our subject\". The GP office is still calling us about it. Where has it gone?",
+      "id": 5
+    },
+    {
+      "source": "tickets/helpdesk_tickets.md",
+      "kind": "helpdesk_ticket",
+      "ticket_id": "T-107",
+      "date": "23 Nov 2026",
+      "author": "ASO, Transport Department",
+      "case_numbers": [],
+      "text": "Help-desk ticket T-107 · 23 Nov 2026 · ASO, Transport Department > Forgot my password. Please reset.",
+      "id": 6
+    },
+    {
+      "source": "tickets/helpdesk_tickets.md",
+      "kind": "helpdesk_ticket",
+      "ticket_id": "T-108",
+      "date": "23 Nov 2026",
+      "author": "Under Secretary, Human Resource Management Department",
+      "case_numbers": [],
+      "text": "Help-desk ticket T-108 · 23 Nov 2026 · Under Secretary, Human Resource Management Department > Please add a print button for the draft counter with wider margins, so I can write my corrections by hand.",
+      "id": 7
+    },
+    {
+      "source": "people/conversations.md",
+      "kind": "conversation",
+      "section": "1. Mr. R. Senthil, Joint Secretary, Public Department",
+      "person": "Mr. R. Senthil",
+      "date": "November 2026 (exact day not recorded)",
+      "case_numbers": [
+        "WP/47321/2026"
+      ],
+      "case_link_reason": "same person raised T-101",
+      "text": "Conversation with Mr. R. Senthil, Joint Secretary, Public Department: > \"I got the call at eight this morning. Hearing tomorrow, and nobody in my department had seen the case. I log in to CCMS with a WhatsApp OTP every single time, so the system clearly knows my WhatsApp number. Why can't it send me a message when a case is filed against my department? I don't want a dashboard. I want to be told.\"",
+      "id": 8
+    },
+    {
+      "source": "people/conversations.md",
+      "kind": "conversation",
+      "section": "2. Ms. P. Kalaivani, Assistant Section Officer, School Education Department",
+      "person": "Ms. P. Kalaivani",
+      "date": "November 2026 (exact day not recorded)",
+      "case_numbers": [],
+      "case_link_reason": null,
+      "text": "Conversation with Ms. P. Kalaivani, Assistant Section Officer, School Education Department: > \"I open CCMS when I get time, maybe once or twice a week. There is no message or SMS when a new case is assigned to me. Most of the time I hear about a case first from the Government Pleader's office, when they call asking for instructions. Writing the draft counter takes me two or three days. Then I take the file to the Under Secretary. He is busy with Assembly questions, so files wait on his table. After he corrects it, I scan it and upload it for vetting. After the law officer vets it, the physical file goes to the Law Department and then to the Secretary. Once, the same case was in my list and also in my colleague's list. We both drafted the counter.\"",
+      "id": 9
+    },
+    {
+      "source": "people/conversations.md",
+      "kind": "conversation",
+      "section": "3. Mr. S. Ravichandran, Under Secretary, Human Resource Management Department",
+      "person": "Mr. S. Ravichandran",
+      "date": "November 2026 (exact day not recorded)",
+      "case_numbers": [],
+      "case_link_reason": null,
+      "text": "Conversation with Mr. S. Ravichandran, Under Secretary, Human Resource Management Department: > \"My review takes one or two days at most. The delay is in the sections. I prefer paper. I correct in green ink, and on a screen I can't do that. Honestly, most counters are the same pattern: service matters, seniority, pension. Most of what I correct is the same mistakes again and again: wrong G.O. number, the old version of a service rule, para numbers that don't match the petition. A new ASO takes a year to learn it.\"",
+      "id": 10
+    },
+    {
+      "source": "people/conversations.md",
+      "kind": "conversation",
+      "section": "4. Mr. K. Prabhu, Nodal Officer (Department Admin), Revenue and Disaster Management",
+      "person": "Mr. K. Prabhu",
+      "date": "November 2026 (exact day not recorded)",
+      "case_numbers": [],
+      "case_link_reason": null,
+      "text": "Conversation with Mr. K. Prabhu, Nodal Officer (Department Admin), Revenue and Disaster Management: > \"I approve and forward cases whenever I log in, every day or two. The trouble is that many of our cases never come to me directly. They sit in 'Not Decided' until the CCMS cell routes them, sometimes a week or two later. Most of those are cases where the District Collector or a Tahsildar is the first respondent. They are ours, but the system doesn't know that. When a section rejects a case as 'not our subject', it goes into a separate menu. I don't check that menu often. Nobody tells me something is waiting there.\"",
+      "id": 11
+    },
+    {
+      "source": "people/conversations.md",
+      "kind": "conversation",
+      "section": "5. Mrs. J. Mary Stella, Section Officer, High Court Registry",
+      "person": "Mrs. J. Mary Stella",
+      "date": "November 2026 (exact day not recorded)",
+      "case_numbers": [],
+      "case_link_reason": null,
+      "text": "Conversation with Mrs. J. Mary Stella, Section Officer, High Court Registry: > \"After a case gets its CNR number, I go through the filings and mark the ones where the State is a respondent. I open the file, read the respondents, tick 'government case' and save. What I mark goes to the middleware for CCMS straight away; there's no batch at our end. I do 300 to 400 a day along with my other work. There is no priority. I go in order. When the Registrar calls me in or the phone rings, the file just stays open on my screen until I'm back. At the Madurai Bench there is only one person doing this, so their backlog is bigger. I just mark 'government case'. I don't choose the department. CCMS does that from the respondent names. Some files I mark are still under scrutiny, with defects not cured yet. Those get their regular number later. That's another section's work, not mine.\"",
+      "id": 12
+    },
+    {
+      "source": "people/conversations.md",
+      "kind": "conversation",
+      "section": "6. Mr. A. Rajendran, Assistant to the Government Pleader",
+      "person": "Mr. A. Rajendran",
+      "date": "November 2026 (exact day not recorded)",
+      "case_numbers": [],
+      "case_link_reason": null,
+      "text": "Conversation with Mr. A. Rajendran, Assistant to the Government Pleader: > \"We get the advance cause list a day or two before. When we see a government case listed, we call the department. Many times they say they never received it. At the first hearing the court usually gives two to four weeks for the counter affidavit. When it isn't filed in time the judge is unhappy. Sometimes there are costs, and sometimes orders go against the government because there was no reply.\"",
+      "id": 13
+    },
+    {
+      "source": "people/conversations.md",
+      "kind": "conversation",
+      "section": "7. Mr. N. Venkatesh, CCMS Cell (NIC)",
+      "person": "Mr. N. Venkatesh",
+      "date": "November 2026 (exact day not recorded)",
+      "case_numbers": [],
+      "case_link_reason": null,
+      "text": "Conversation with Mr. N. Venkatesh, CCMS Cell (NIC): > \"The fetch job runs every two hours. If the High Court server is down, it just picks up again in the next run, so nothing is lost. Every month or so we also run a full sync manually, just to be safe. The full sync only adds what CCMS doesn't already have, so it can't create duplicates. We route the 'Not Decided' cases by hand when we get time. We are two people for 38 departments.\"",
+      "id": 14
+    },
+    {
+      "source": "logs/whatsapp_gateway.log",
+      "kind": "notification_log_summary",
+      "date": "2026-01-01 to 2026-11-23",
+      "case_numbers": [],
+      "text": "WhatsApp gateway log summary (computed from logs/whatsapp_gateway.log): 10756 messages between 2026-01-01 and 2026-11-23. Templates used: CCMS_LOGIN_OTP = 10756. Delivery status: DELIVERED = 10756. Every message in the log is a login OTP. The log contains no case assignment, case alert or hearing notification messages, so CCMS never sent a WhatsApp notification about any case. The log holds no message text, only the template name, a masked phone number and the delivery status.",
+      "id": 15
+    },
+    {
+      "source": "analysis/senthil_case_timeline.json (Phase 1 analysis)",
+      "kind": "case_timeline_event",
+      "date": "2026-11-03 16:12:00",
+      "case_numbers": [
+        "WP/47321/2026"
+      ],
+      "evidence": "hc_middleware_cases.csv:efiled_at",
+      "text": "WP/47321/2026 timeline (CONFIRMED), 2026-11-03 16:12:00: E-filed by petitioner. Petitioner M. Kannappan; R-1 'R-1 The Secretary to Government, Public (Services.B) Dept., Secretariat, Chennai 600 009' Evidence: hc_middleware_cases.csv:efiled_at.",
+      "id": 16
+    },
+    {
+      "source": "analysis/senthil_case_timeline.json (Phase 1 analysis)",
+      "kind": "case_timeline_event",
+      "date": "2026-11-04 11:05:27",
+      "case_numbers": [
+        "WP/47321/2026"
+      ],
+      "evidence": "hc_middleware_cases.csv:registered_sr_at",
+      "text": "WP/47321/2026 timeline (CONFIRMED), 2026-11-04 11:05:27: Registry SR number issued. SR/44201/2026 Evidence: hc_middleware_cases.csv:registered_sr_at.",
+      "id": 17
+    },
+    {
+      "source": "analysis/senthil_case_timeline.json (Phase 1 analysis)",
+      "kind": "case_timeline_event",
+      "date": "2026-11-05 12:40:03",
+      "case_numbers": [
+        "WP/47321/2026"
+      ],
+      "evidence": "hc_middleware_cases.csv:cnr_issued_at",
+      "text": "WP/47321/2026 timeline (CONFIRMED), 2026-11-05 12:40:03: CNR issued. HCMA013559382026 Evidence: hc_middleware_cases.csv:cnr_issued_at.",
+      "id": 18
+    },
+    {
+      "source": "analysis/senthil_case_timeline.json (Phase 1 analysis)",
+      "kind": "case_timeline_event",
+      "date": "2026-11-12 15:52:10",
+      "case_numbers": [
+        "WP/47321/2026"
+      ],
+      "evidence": "hc_middleware_cases.csv:marked_government_case_at",
+      "text": "WP/47321/2026 timeline (CONFIRMED), 2026-11-12 15:52:10: Marked as government case (time recorded by Registry). 7.1 days after CNR. This is the field the fetch job filters on. Evidence: hc_middleware_cases.csv:marked_government_case_at.",
+      "id": 19
+    },
+    {
+      "source": "analysis/senthil_case_timeline.json (Phase 1 analysis)",
+      "kind": "case_timeline_event",
+      "date": "2026-11-12 16:00:01",
+      "case_numbers": [
+        "WP/47321/2026"
+      ],
+      "evidence": "ccms_fetch.log (UTC 2026-11-12 10:30:01)",
+      "text": "WP/47321/2026 timeline (CONFIRMED), 2026-11-12 16:00:01: Fetch run for window (2026-11-12 14:00:00, 2026-11-12 16:00:00] - SUCCEEDED, case NOT returned. fetched=8 unrouted=1. Case's mark time falls in this window but the middleware record did not exist yet (created_at 2026-11-12 16:07:11 > run time 2026-11-12 16:00:01), so the API could not return it. Evidence: ccms_fetch.log (UTC 2026-11-12 10:30:01).",
+      "id": 20
+    },
+    {
+      "source": "analysis/senthil_case_timeline.json (Phase 1 analysis)",
+      "kind": "case_timeline_event",
+      "date": "2026-11-12 16:07:11",
+      "case_numbers": [
+        "WP/47321/2026"
+      ],
+      "evidence": "hc_middleware_cases.csv:created_at",
+      "text": "WP/47321/2026 timeline (CONFIRMED), 2026-11-12 16:07:11: Record first stored in HC middleware (available to CCMS). 15 min after the recorded mark time; already behind the watermark (last_fetched=2026-11-12 16:00:00). Evidence: hc_middleware_cases.csv:created_at.",
+      "id": 21
+    },
+    {
+      "source": "analysis/senthil_case_timeline.json (Phase 1 analysis)",
+      "kind": "case_timeline_event",
+      "date": "2026-11-12 18:00:01",
+      "case_numbers": [
+        "WP/47321/2026"
+      ],
+      "evidence": "ccms_fetch.log (UTC 2026-11-12 12:30:01)",
+      "text": "WP/47321/2026 timeline (CONFIRMED), 2026-11-12 18:00:01: Fetch run for window (2026-11-12 16:00:00, 2026-11-12 18:00:00] - FAILED. error=timed out. Irrelevant to this case: its mark time (15:52) is before this window's start, so even a successful run would not return it. Evidence: ccms_fetch.log (UTC 2026-11-12 12:30:01).",
+      "id": 22
+    },
+    {
+      "source": "analysis/senthil_case_timeline.json (Phase 1 analysis)",
+      "kind": "case_timeline_event",
+      "date": "2026-11-12 20:00:00",
+      "case_numbers": [
+        "WP/47321/2026"
+      ],
+      "evidence": "ccms_fetch.log (UTC 2026-11-12 14:30:00)",
+      "text": "WP/47321/2026 timeline (CONFIRMED), 2026-11-12 20:00:00: Fetch run for window (2026-11-12 18:00:00, 2026-11-12 20:00:00] - FAILED. error=HTTP Error 503: Service Unavailable. Same - window does not cover the case. This is the 'error on the evening of 12 Nov' the CCMS cell cited (T-101). Evidence: ccms_fetch.log (UTC 2026-11-12 14:30:00).",
+      "id": 23
+    },
+    {
+      "source": "analysis/senthil_case_timeline.json (Phase 1 analysis)",
+      "kind": "case_timeline_event",
+      "date": "2026-11-20 11:25:06",
+      "case_numbers": [
+        "WP/47321/2026"
+      ],
+      "evidence": "ccms_cases.csv:received_at/received_via; ccms_fetch.log manual sync 2026-11-20 11:20:00 IST",
+      "text": "WP/47321/2026 timeline (CONFIRMED), 2026-11-20 11:25:06: Ingested into CCMS by MANUAL full sync (8 days after middleware availability). case_id 106437, received_via=MANUAL_SYNC; sync checked=6152 inserted=128. Delay from availability: 7.8 days. Evidence: ccms_cases.csv:received_at/received_via; ccms_fetch.log manual sync 2026-11-20 11:20:00 IST.",
+      "id": 24
+    },
+    {
+      "source": "analysis/senthil_case_timeline.json (Phase 1 analysis)",
+      "kind": "case_timeline_event",
+      "date": "2026-11-20 11:25:06",
+      "case_numbers": [
+        "WP/47321/2026"
+      ],
+      "evidence": "ccms_cases.csv:routed_department empty; code/ccms_fetch.py:route()",
+      "text": "WP/47321/2026 timeline (CONFIRMED), 2026-11-20 11:25:06: Department routing FAILED -> 'Not Decided'. R-1 reads 'Public (Services.B) Dept.' - vendor regex needs 'Government, <X> Department,' so it returns None (replay: vendor_route=None). routed_by/routed_at empty at snapshot. Evidence: ccms_cases.csv:routed_department empty; code/ccms_fetch.py:route().",
+      "id": 25
+    },
+    {
+      "source": "analysis/senthil_case_timeline.json (Phase 1 analysis)",
+      "kind": "case_timeline_event",
+      "date": null,
+      "case_numbers": [
+        "WP/47321/2026"
+      ],
+      "evidence": "ccms_cases.csv:routed_at",
+      "text": "WP/47321/2026 timeline (NOT DONE), time not recorded: Routed to Public Department. Never happened before snapshot - still Not Decided. Evidence: ccms_cases.csv:routed_at.",
+      "id": 26
+    },
+    {
+      "source": "analysis/senthil_case_timeline.json (Phase 1 analysis)",
+      "kind": "case_timeline_event",
+      "date": null,
+      "case_numbers": [
+        "WP/47321/2026"
+      ],
+      "evidence": "ccms_cases.csv:admin_actioned_at, aso_user_id",
+      "text": "WP/47321/2026 timeline (NOT DONE), time not recorded: Nodal officer approval / ASO assignment. Empty. Public dept nodal officer is U1133; not possible while unrouted. Evidence: ccms_cases.csv:admin_actioned_at, aso_user_id.",
+      "id": 27
+    },
+    {
+      "source": "analysis/senthil_case_timeline.json (Phase 1 analysis)",
+      "kind": "case_timeline_event",
+      "date": null,
+      "case_numbers": [
+        "WP/47321/2026"
+      ],
+      "evidence": "logs/whatsapp_gateway.log",
+      "text": "WP/47321/2026 timeline (NOT DONE), time not recorded: Case notification (WhatsApp/SMS/email) to department. No non-OTP template exists in the gateway log at all; 2 OTP messages to Public-dept numbers after ingestion, none about the case. Evidence: logs/whatsapp_gateway.log.",
+      "id": 28
+    },
+    {
+      "source": "analysis/senthil_case_timeline.json (Phase 1 analysis)",
+      "kind": "case_timeline_event",
+      "date": "2026-11-24 08:00",
+      "case_numbers": [
+        "WP/47321/2026"
+      ],
+      "evidence": "people/conversations.md #1",
+      "text": "WP/47321/2026 timeline (REPORTED), 2026-11-24 08:00: Mr. Senthil learns of case by phone from GP office. 'I got the call at eight this morning' (time as stated by him). Evidence: people/conversations.md #1.",
+      "id": 29
+    },
+    {
+      "source": "analysis/senthil_case_timeline.json (Phase 1 analysis)",
+      "kind": "case_timeline_event",
+      "date": "2026-11-24 08:40:00",
+      "case_numbers": [
+        "WP/47321/2026"
+      ],
+      "evidence": "tickets/helpdesk_tickets.md T-101",
+      "text": "WP/47321/2026 timeline (CONFIRMED), 2026-11-24 08:40:00: Help-desk ticket T-101 raised. Listed 25 Nov 10:30, Court 39 (per GP office). Evidence: tickets/helpdesk_tickets.md T-101.",
+      "id": 30
+    },
+    {
+      "source": "analysis/senthil_case_timeline.json (Phase 1 analysis)",
+      "kind": "case_timeline_event",
+      "date": "2026-11-25",
+      "case_numbers": [
+        "WP/47321/2026"
+      ],
+      "evidence": "hc_middleware_cases.csv:first_hearing_date=25/11/2026; ccms_cases.csv=2026-11-25",
+      "text": "WP/47321/2026 timeline (CONFIRMED), 2026-11-25: First hearing. CCMS hearing date is correct here (day 25 > 12, so mm/dd parse fails and dd/mm is used). CA due 2026-12-16. Evidence: hc_middleware_cases.csv:first_hearing_date=25/11/2026; ccms_cases.csv=2026-11-25.",
+      "id": 31
+    },
+    {
+      "source": "analysis/senthil_case_timeline.json (Phase 1 analysis)",
+      "kind": "case_failures",
+      "date": null,
+      "case_numbers": [
+        "WP/47321/2026"
+      ],
+      "text": "WP/47321/2026 - why it was delayed, confirmed failures in order (Phase 1 analysis): (1) High Court Registry / middleware [CONFIRMED]: Mark time (15:52:10) recorded 15 min before the record was stored in the middleware (16:07:11) - back-dated relative to the 16:00 fetch. (2) ccms_fetch.py watermark [CONFIRMED]: Job selects by marked_government_case_at and advances the cursor to 'now'; any record that appears later with an older mark time is skipped forever. Root cause of the miss. (3) ccms_fetch.py failure handling [CONFIRMED (not causal for this case)]: Two evening runs failed (timeout 18:00, 503 20:00) with cursor saved first - those windows were lost, but they did not contain this case. The CCMS cell's explanation in T-101 is wrong. (4) Recovery process [CONFIRMED]: Only recovery was the monthly manual full sync, 8 days later (20 Nov 11:25), 5 days before the hearing. (5) ccms_fetch.py route() [CONFIRMED]: R-1 'Public (Services.B) Dept.' not matched -> Not Decided; no CCMS-cell routing in the 4 days to snapshot. (6) Notification [CONFIRMED]: CCMS never sends case notifications; WhatsApp gateway is used only for login OTP. (7) Monitoring [CONFIRMED]: No reconciliation/alert flagged an unrouted case with hearing in < 7 days.",
+      "id": 32
+    },
+    {
+      "source": "analysis/senthil_case_timeline.json (Phase 1 analysis)",
+      "kind": "case_unknowns",
+      "date": null,
+      "case_numbers": [
+        "WP/47321/2026"
+      ],
+      "text": "WP/47321/2026 - facts NOT available in the data: Exact time the Registry clerk ticked 'government case' vs. clicked save (only one mark timestamp exists). Whether Mr. Senthil personally holds a CCMS account - he is not in ccms_users.csv (only Public dept nodal officer U1133 and ASOs U1134-U1138). Court hall / time of listing (only from the ticket: 10:30, Court 39). Whether the GP office received the case through any other channel before 24 Nov.",
+      "id": 33
+    }
+  ]
+}
