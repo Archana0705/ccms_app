@@ -43,7 +43,7 @@ export default function Login() {
       <aside className="login-brand" aria-hidden="true">
         <div className="login-brand-inner">
           <span className="brand-mark brand-mark-lg"><Scale size={22} /></span>
-          <h2>Court Case Monitoring System</h2>
+          <h2>Court Case Monitoring – prototype</h2>
           <p>Every High Court case against the State, routed to the right department and officer before the hearing.</p>
           <ul>
             <li>Reliable ingestion with reconciliation</li>
@@ -57,20 +57,24 @@ export default function Login() {
         <div className="login-head">
           <Scale size={22} aria-hidden="true" />
           <div>
-            <h1 className="h5 mb-0">CCMS – Court Case Monitoring System</h1>
+            <h1 className="h5 mb-0">CCMS Prototype – Court Case Monitoring</h1>
             <div className="small opacity-75">Assessment prototype · synthetic case-study data</div>
           </div>
         </div>
         <form className="p-3" onSubmit={submit} noValidate>
+          <div className="alert alert-warning py-2 small mb-3" role="note">
+            <strong>Technical assessment prototype.</strong> This is not an official government website. All cases, officers and
+            data are synthetic. Use only the demo accounts listed below and <strong>never enter real credentials</strong>.
+          </div>
           {sessionExpired && <div className="alert alert-warning py-2 small" role="status">Your session ended. Please sign in again.</div>}
           <ErrorAlert message={error} />
           <label htmlFor="user_id" className="form-label small mb-1">User ID</label>
           <input id="user_id" className="form-control form-control-sm mb-2" value={userId} onChange={(e) => setUserId(e.target.value)}
             autoComplete="username" required placeholder="e.g. U1133" />
-          <label htmlFor="otp" className="form-label small mb-1">OTP</label>
+          <label htmlFor="otp" className="form-label small mb-1">Demo OTP</label>
           <input id="otp" className="form-control form-control-sm mb-1" value={otp} onChange={(e) => setOtp(e.target.value)}
-            inputMode="numeric" autoComplete="one-time-code" required />
-          <div className="form-text mb-3">CCMS sends the OTP by WhatsApp. This demo uses one OTP set in the backend (<code>DEMO_OTP</code>, default 123456).</div>
+            inputMode="numeric" autoComplete="off" required placeholder="123456" />
+          <div className="form-text mb-3">No OTP is sent anywhere. Every demo account uses the same published demo code <code>123456</code>.</div>
           <button type="submit" className="btn btn-primary btn-sm w-100" disabled={busy || !userId || !otp}>
             {busy ? <span className="spinner-border spinner-border-sm me-1" aria-hidden="true" /> : <LogIn size={14} className="me-1" aria-hidden="true" />}
             Sign in
